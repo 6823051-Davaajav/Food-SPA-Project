@@ -1,0 +1,50 @@
+.book-card {
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .book-cover {
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f5ee;
+    font-size: 80px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .card-content {
+    padding: 24px;
+
+    .title {
+      color: #245c3c;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #555555;
+      line-height: 1.6;
+    }
+  }
+
+  .read-book {
+    border-radius: 8px;
+    font-weight: 600;
+  }
+}

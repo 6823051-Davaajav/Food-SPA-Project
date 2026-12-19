@@ -10,6 +10,7 @@
   --orange: #ff914d;
 }
 
+/* Үндсэн загварууд */
 /* Bulma Utilities */
 :root {
   --bulma-control-radius: var(--bulma-radius);
@@ -22940,6 +22941,89 @@ has-background-danger.is-hoverable:active {
   cursor: pointer;
 }
 
+/* Лаборатори 2.12 - Номын хэсэг */
+.book-card {
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.book-card .book-cover {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f5ee;
+  font-size: 80px;
+  overflow: hidden;
+}
+.book-card .book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.book-card .card-content {
+  padding: 24px;
+}
+.book-card .card-content .title {
+  color: #245c3c;
+  margin-bottom: 12px;
+}
+.book-card .card-content p {
+  color: #555555;
+  line-height: 1.6;
+}
+.book-card .read-book {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.pdf-modal-card {
+  width: 90vw;
+  max-width: 1200px;
+  height: 90vh;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.pdf-modal-card .modal-card-head {
+  background: #e8f5ee;
+}
+.pdf-modal-card .modal-card-title {
+  color: #245c3c;
+  font-weight: 600;
+}
+.pdf-modal-card .modal-card-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.pdf-modal-body {
+  padding: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+#pdfFrame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .pdf-modal-card {
+    width: 96vw;
+    height: 90vh;
+  }
+}
 /* Үндсэн хуудасны гарчиг */
 .app-title {
   font-size: clamp(2rem, 4vw, 3rem);

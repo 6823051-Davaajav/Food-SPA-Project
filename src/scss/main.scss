@@ -16,6 +16,8 @@ $secondaryColorDark: color.scale($secondaryColor, $lightness: -15%);
   --orange: #ff914d;
 }
 
+/* Үндсэн загварууд */
+
 @import "../../node_modules/bulma/bulma";
 @import "./components/buttons";
 @import "./components/navbar";
@@ -23,6 +25,11 @@ $secondaryColorDark: color.scale($secondaryColor, $lightness: -15%);
 @import "./components/sidebarMenuList";
 @import "./layouts/pageTableContentsLayout";
 @import "./components/imageModal";
+
+/* Лаборатори 2.12 - Номын хэсэг */
+
+@import "./components/bookCard";
+@import "./components/pdfModal";
 
 /* Үндсэн хуудасны гарчиг */
 

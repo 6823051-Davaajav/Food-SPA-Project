@@ -1,0 +1,42 @@
+.pdf-modal-card {
+  width: 90vw;
+  max-width: 1200px;
+  height: 90vh;
+  border-radius: 12px;
+  overflow: hidden;
+
+  .modal-card-head {
+    background: #e8f5ee;
+  }
+
+  .modal-card-title {
+    color: #245c3c;
+    font-weight: 600;
+  }
+
+  .modal-card-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+}
+
+.pdf-modal-body {
+  padding: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+#pdfFrame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .pdf-modal-card {
+    width: 96vw;
+    height: 90vh;
+  }
+}
