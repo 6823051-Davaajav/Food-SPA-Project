@@ -88,3 +88,34 @@
     }
   }
 }
+
+
+.overview-map {
+  position: relative;
+  width: 100%;
+}
+
+.overview-map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  // Олон өнгөт газрын зургийг ногоон өнгөтэй болгох
+  filter: grayscale(1) sepia(1)
+          saturate(5) hue-rotate(85deg);
+}
+
+.overview-map-marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.overview-map-marker:hover {
+  transform: translate(-50%, -100%) scale(1.3);
+}

@@ -1,14 +1,19 @@
+
 [
   {
     "id": 1,
     "name": "Сүү",
     "nameEn": "Milk",
     "group": "Сүүн бүтээгдэхүүн",
+    "groupEn": "Milk and Milk products",
+    "province": {
+      "mn": "Төв",
+      "en": "Tuv"
+    },
     "energy": 61,
     "protein": 3.2,
     "fat": 3.3,
     "carbohydrate": 4.8,
-    "groupEn": "Milk and Milk products",
     "collection_information": {
       "collection_area": null,
       "collection_date": null,
@@ -21,11 +26,15 @@
     "name": "Үхрийн мах",
     "nameEn": "Beef",
     "group": "Мах, махан бүтээгдэхүүн",
+    "groupEn": "Meat and Meat products",
+    "province": {
+      "mn": "Хэнтий",
+      "en": "Khentii"
+    },
     "energy": 250,
     "protein": 26,
     "fat": 15,
     "carbohydrate": 0,
-    "groupEn": "Meat and Meat products",
     "collection_information": {
       "collection_area": null,
       "collection_date": null,
@@ -38,11 +47,15 @@
     "name": "Цагаан будаа",
     "nameEn": "White rice",
     "group": "Үр тариа",
+    "groupEn": "Cereals and Cereal products",
+    "province": {
+      "mn": "Сэлэнгэ",
+      "en": "Selenge"
+    },
     "energy": 130,
     "protein": 2.7,
     "fat": 0.3,
     "carbohydrate": 28,
-    "groupEn": "Cereals and Cereal products",
     "collection_information": {
       "collection_area": null,
       "collection_date": null,

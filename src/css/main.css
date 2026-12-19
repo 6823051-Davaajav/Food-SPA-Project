@@ -22877,6 +22877,33 @@ has-background-danger.is-hoverable:active {
     font-size: 0.8rem;
   }
 }
+.overview-map {
+  position: relative;
+  width: 100%;
+}
+
+.overview-map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) sepia(1) saturate(5) hue-rotate(85deg);
+}
+
+.overview-map-marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.overview-map-marker:hover {
+  transform: translate(-50%, -100%) scale(1.3);
+}
+
 .image-counter-tag {
   cursor: pointer;
   text-align: center;
@@ -22940,6 +22967,121 @@ has-background-danger.is-hoverable:active {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+/* Лаборатори 2.10 - Overview page */
+.overview-section {
+  padding-top: 2.5rem;
+}
+
+/* Танилцуулгын гарчиг */
+.overview-title {
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 25px !important;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.overview-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 55px;
+  height: 3px;
+  background: #f4a340;
+  border-radius: 3px;
+}
+
+/* Газрын зургийн үндсэн хэсэг */
+.overview-map {
+  position: relative;
+  width: 100%;
+}
+
+/* SVG газрын зураг */
+.overview-map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Газрын зургийн тэмдэглэгээ */
+.overview-map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+
+/* Тэмдэглэгээг идэвхжүүлэх */
+.overview-map-marker:hover,
+.overview-map-marker.is-active {
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+.overview-map-marker:focus-visible {
+  outline: 2px solid #ff914d;
+  border-radius: 4px;
+}
+
+/* Мэдээллийн сангийн танилцуулга */
+.overview-description {
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: justify;
+  color: var(--text-main);
+}
+
+.overview-description p {
+  margin-bottom: 1rem;
+}
+
+/* Аймаг сонгох хэсэг */
+#provinceSelect {
+  width: 100%;
+  border-radius: 6px;
+}
+
+#provinceSelect:focus {
+  border-color: #2bac73;
+}
+
+/* Сонгосон аймгийн үр дүн */
+#provinceResults {
+  color: #16734c;
+  font-weight: 500;
+}
+
+#provinceResults li {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: #effaf4;
+  border-left: 3px solid #2bac73;
+  border-radius: 4px;
+}
+
+/* Жижиг дэлгэцэд тохируулах */
+@media screen and (max-width: 768px) {
+  .overview-section {
+    padding: 1.5rem 1rem;
+  }
+  .overview-title {
+    font-size: 1.5rem;
+  }
+  .overview-map-marker {
+    font-size: 16px;
+  }
+  .overview-description {
+    font-size: 13px;
+    margin-top: 20px;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */
