@@ -1,10 +1,22 @@
-
 import { initRouter } from "./router.js";
 import { routes } from "./routes.js";
 import { renderNavbar } from "./components/navbar.js";
+import { renderFooter } from "./components/footer.js";
 import { toggleLanguage } from "./i18n/i18n.js";
 
+// Footer шинэчлэх
+function updateFooter() {
+
+  const footer = document.getElementById("footer");
+
+  if (!footer) return;
+
+  footer.innerHTML = renderFooter();
+}
+
+// Navbar шинэчлэх
 function updateNavbar() {
+
   const navbar = document.getElementById("navbar");
 
   if (!navbar) return;
@@ -14,20 +26,35 @@ function updateNavbar() {
   const langButton = document.getElementById("langToggle");
 
   if (langButton) {
+
     langButton.addEventListener("click", (event) => {
+
       event.preventDefault();
+
       toggleLanguage();
+
       updateNavbar();
+      updateFooter();
 
       const currentPage =
         routes[location.hash] || routes["#/overview"];
 
       currentPage();
+
     });
   }
 }
 
-window.addEventListener("hashchange", updateNavbar);
+// Хуудас солигдох үед
+window.addEventListener("hashchange", () => {
 
+  updateNavbar();
+  updateFooter();
+
+});
+
+// Системийг эхлүүлэх
 updateNavbar();
+updateFooter();
+
 initRouter(routes);

@@ -1,4 +1,3 @@
-
 export const translations = {
   mn: {
     brand: "Монгол хүнсний найрлага",
@@ -10,24 +9,23 @@ export const translations = {
     welcome: "Хүнсний найрлагын мэдээллийн сангийн танилцуулга",
     searchText: "Хүнсний бүтээгдэхүүний мэдээлэл хайх хуудасны загвар",
     calculationText: "Хүнсний илчлэг тооцоолох хуудасны загвар",
-    booksText: "Хүнсний судалгааны номын жагсаалтын загвар",
+    booksText: "Ном, гарын авлага, судалгааны материал",
     contactText: "Холбоо барих мэдээллийн хуудасны загвар",
     missing: "Хуудас олдсонгүй",
     switch: "English",
 
-searchSettings: {
-  nutritions: "Шим тэжээлийн мэдээлэл",
-  sampleInformations: "Дээжийн мэдээлэл",
-  proximates: "Үндсэн найрлага",
-  minerals: "Эрдэс бодис",
-  vitamins: "Амин дэм",
-  collection_information: "Цуглуулсан мэдээлэл",
-  edible_inedible_part: "Идэх боломжтой хэсэг",
-  pretreatment_conditions: "Урьдчилсан боловсруулалт",
-  description: "Тайлбар",
-  images: "Зураг",
-},
-
+    searchSettings: {
+      nutritions: "Шим тэжээлийн мэдээлэл",
+      sampleInformations: "Дээжийн мэдээлэл",
+      proximates: "Үндсэн найрлага",
+      minerals: "Эрдэс бодис",
+      vitamins: "Амин дэм",
+      collection_information: "Цуглуулсан мэдээлэл",
+      edible_inedible_part: "Идэх боломжтой хэсэг",
+      pretreatment_conditions: "Урьдчилсан боловсруулалт",
+      description: "Тайлбар",
+      images: "Зураг",
+    },
 
     nav: {
       brandSpan: "Монгол",
@@ -66,6 +64,23 @@ searchSettings: {
       "Мах, махан бүтээгдэхүүн": "Мах, махан бүтээгдэхүүн",
       "Үр тариа": "Үр тариа",
     },
+
+    // Лаборатори 2.13 - Footer
+
+    footer: {
+      title: "Монгол хүнсний найрлага",
+      description: "Хүнсний найрлага, шим тэжээлийн мэдээллийн систем.",
+      quickLinks: "Цэс",
+      overview: "Тойм",
+      search: "Хайлт",
+      calculation: "Тооцоолуур",
+      books: "Ном",
+      contact: "Холбоо барих",
+      university: "Хөдөө аж ахуйн их сургууль",
+      contactPage: "Холбоо барих хуудас",
+      copyright: "© Монгол хүнсний найрлага",
+      developer: "Хөгжүүлсэн: Т. Даваажав",
+    },
   },
 
   en: {
@@ -78,24 +93,23 @@ searchSettings: {
     welcome: "Introduction to the food composition database",
     searchText: "Placeholder for food search functionality",
     calculationText: "Placeholder for nutrition calculator",
-    booksText: "Placeholder for food research books",
+    booksText: "Books and reference materials",
     contactText: "Contact information page placeholder",
     missing: "Page not found",
     switch: "Монгол",
 
-searchSettings: {
-  nutritions: "Nutrition Information",
-  sampleInformations: "Sample Information",
-  proximates: "Proximates",
-  minerals: "Minerals",
-  vitamins: "Vitamins",
-  collection_information: "Collection Information",
-  edible_inedible_part: "Edible and Inedible Parts",
-  pretreatment_conditions: "Pretreatment Conditions",
-  description: "Description",
-  images: "Images",
-},
-
+    searchSettings: {
+      nutritions: "Nutrition Information",
+      sampleInformations: "Sample Information",
+      proximates: "Proximates",
+      minerals: "Minerals",
+      vitamins: "Vitamins",
+      collection_information: "Collection Information",
+      edible_inedible_part: "Edible and Inedible Parts",
+      pretreatment_conditions: "Pretreatment Conditions",
+      description: "Description",
+      images: "Images",
+    },
 
     nav: {
       brandSpan: "Mongolian",
@@ -133,6 +147,23 @@ searchSettings: {
       "Сүүн бүтээгдэхүүн": "Milk and Milk products",
       "Мах, махан бүтээгдэхүүн": "Meat and Meat products",
       "Үр тариа": "Cereals and Cereal products",
+    },
+
+    // Lab 2.13 - Footer
+
+    footer: {
+      title: "Mongolian Food Composition",
+      description: "Food composition and nutrition information system.",
+      quickLinks: "Quick links",
+      overview: "Overview",
+      search: "Search",
+      calculation: "Calculator",
+      books: "Books",
+      contact: "Contact",
+      university: "Mongolian University of Life Sciences",
+      contactPage: "Contact page",
+      copyright: "© Mongolian Food Composition",
+      developer: "Developed by T. Davaajav",
     },
   },
 };

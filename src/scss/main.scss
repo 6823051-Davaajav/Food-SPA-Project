@@ -31,6 +31,10 @@ $secondaryColorDark: color.scale($secondaryColor, $lightness: -15%);
 @import "./components/bookCard";
 @import "./components/pdfModal";
 
+/* Лаборатори 2.13 - Footer */
+
+@import "./components/footer";
+
 /* Үндсэн хуудасны гарчиг */
 
 .app-title {
