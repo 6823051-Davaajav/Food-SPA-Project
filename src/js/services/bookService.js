@@ -1,12 +1,8 @@
+let cache;
 export async function getBooks() {
-  return [
-    {
-      id: 1,
-      title: "Анхан шатны тусламж",
-      titleEn: "First Aid",
-      description: "Анхан шатны тусламжийн гарын авлага",
-      descriptionEn: "First aid handbook",
-      pdf: "./books/first-aid.pdf"
-    }
-  ];
+  if (cache) return cache;
+  const response = await fetch("./data/books.json");
+  if (!response.ok) throw new Error("Failed to load books");
+  cache = await response.json();
+  return cache;
 }

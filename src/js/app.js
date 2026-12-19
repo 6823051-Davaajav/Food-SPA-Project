@@ -2,7 +2,7 @@ import { initRouter } from "./router.js";
 import { routes } from "./routes.js";
 import { renderNavbar } from "./components/navbar.js";
 import { renderFooter } from "./components/footer.js";
-import { toggleLanguage } from "./i18n/i18n.js";
+import { toggleLanguage, getCurrentLanguage } from "./i18n/i18n.js";
 
 // Footer шинэчлэх
 function updateFooter() {
@@ -16,6 +16,7 @@ function updateFooter() {
 
 // Navbar шинэчлэх
 function updateNavbar() {
+  document.documentElement.lang = getCurrentLanguage();
 
   const navbar = document.getElementById("navbar");
 
@@ -37,7 +38,7 @@ function updateNavbar() {
       updateFooter();
 
       const currentPage =
-        routes[location.hash] || routes["#/overview"];
+        routes[location.hash || "#/overview"] || routes["#/404"];
 
       currentPage();
 

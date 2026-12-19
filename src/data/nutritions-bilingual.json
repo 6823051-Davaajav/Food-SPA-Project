@@ -1,4 +1,3 @@
-
 [
   {
     "id": 1,
@@ -19,6 +18,14 @@
       "collection_date": null,
       "sample_selection": null,
       "additional_information": null
+    },
+    "minerals": {
+      "Calcium (mg)": null,
+      "Iron (mg)": null,
+      "Phosphorus (mg)": null
+    },
+    "vitamins": {
+      "Vitamin C (mg)": null
     }
   },
   {
@@ -40,6 +47,14 @@
       "collection_date": null,
       "sample_selection": null,
       "additional_information": null
+    },
+    "minerals": {
+      "Calcium (mg)": null,
+      "Iron (mg)": null,
+      "Phosphorus (mg)": null
+    },
+    "vitamins": {
+      "Vitamin C (mg)": null
     }
   },
   {
@@ -61,6 +76,14 @@
       "collection_date": null,
       "sample_selection": null,
       "additional_information": null
+    },
+    "minerals": {
+      "Calcium (mg)": null,
+      "Iron (mg)": null,
+      "Phosphorus (mg)": null
+    },
+    "vitamins": {
+      "Vitamin C (mg)": null
     }
   }
 ]

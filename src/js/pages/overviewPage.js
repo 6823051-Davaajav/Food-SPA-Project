@@ -1,3 +1,4 @@
+import { renderProvinceModal, initProvinceModal } from "../components/provinceModal.js";
 
 import { getCurrentLanguage } from "../i18n/i18n.js";
 import { getNutritions } from "../services/nutritionService.js";
@@ -121,11 +122,13 @@ export async function renderOverviewPage() {
         </div>
       </div>
     </section>
+    ${renderProvinceModal(isEnglish)}
   `;
 
   const select = document.getElementById("provinceSelect");
   const results = document.getElementById("provinceResults");
   const markers = app.querySelectorAll(".overview-map-marker");
+  const openProvince = initProvinceModal(app, isEnglish);
 
   try {
     const foods = await getNutritions();
@@ -171,12 +174,16 @@ export async function renderOverviewPage() {
 
     select.addEventListener("change", () => {
       showProvince(select.value);
+      const p = provinces.find(p => p.en === select.value);
+      if (p) openProvince(p, getFoodsByProvince(foods, p.en), select);
     });
 
     markers.forEach(marker => {
       marker.addEventListener("click", () => {
         select.value = marker.dataset.province;
         showProvince(select.value);
+        const p = provinces.find(p => p.en === select.value);
+        if (p) openProvince(p, getFoodsByProvince(foods, p.en), marker);
       });
     });
 

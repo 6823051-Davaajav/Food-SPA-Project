@@ -82,6 +82,7 @@ export function initPdfModal() {
         activeButton = button;
 
         frame.src = pdf;
+        modal.querySelector("#pdfModalTitle").textContent = button.dataset.title || "PDF";
         openLink.href = pdf;
 
         modal.classList.add("is-active");

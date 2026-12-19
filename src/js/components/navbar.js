@@ -6,10 +6,10 @@ export function renderNavbar() {
     <header class="top app-navbar">
       <div class="navwrap app-navbar-menu">
         <a class="brand app-navbar-brand" href="#/overview">
-          🥬 Монгол хүнсний найрлага
+          🥬 ${t("nav.brandSpan")} ${t("nav.brand")}
         </a>
 
-        <nav class="app-navbar-menu" aria-label="Үндсэн цэс">
+        <nav class="app-navbar-menu" aria-label="${t("nav.overview")} / ${t("nav.search")}">
           <a class="app-navbar-link" href="#/overview">${t("nav.overview")}</a>
           <a class="app-navbar-link" href="#/search">${t("nav.search")}</a>
           <a class="app-navbar-link" href="#/calculation">${t("nav.calculation")}</a>

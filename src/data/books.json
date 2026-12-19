@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Хүнсний найрлагын өгөгдөл",
+    "titleEn": "Food composition data",
+    "description": "Хүнсний өгөгдлийн бүтэц, нэгж, дутуу утгыг боловсруулах гарын авлага.",
+    "descriptionEn": "A guide to data fields, units and missing values.",
+    "cover": "./img/books/food-data.png",
+    "pdf": "./books/food-data.pdf"
+  },
+  {
+    "id": 2,
+    "title": "Хүнс хайх ба шүүх",
+    "titleEn": "Food search and filters",
+    "description": "Нэр, бүлэг, аймгаар хүнсний мэдээлэл шүүх заавар.",
+    "descriptionEn": "Search sample records by name, group and province.",
+    "cover": "./img/books/food-search.png",
+    "pdf": "./books/food-search.pdf"
+  },
+  {
+    "id": 3,
+    "title": "Шим тэжээлийн тооцоолол",
+    "titleEn": "Nutrient calculation",
+    "description": "Жинд хөрвүүлэх, нийлбэр тооцох программчлалын жишээ.",
+    "descriptionEn": "Programming examples for scaling and summing data.",
+    "cover": "./img/books/calculation.png",
+    "pdf": "./books/calculation.pdf"
+  },
+  {
+    "id": 4,
+    "title": "Food SPA ашиглах заавар",
+    "titleEn": "Using Food SPA",
+    "description": "Тойм, хайлт, тооцоолуур, PDF уншигч, хэлний тохиргоо.",
+    "descriptionEn": "Navigation, PDF reader and language settings.",
+    "cover": "./img/books/spa-guide.png",
+    "pdf": "./books/spa-guide.pdf"
+  }
+]

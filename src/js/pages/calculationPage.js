@@ -1,341 +1,82 @@
 import { getCurrentLanguage } from "../i18n/i18n.js";
 import { getNutritions } from "../services/nutritionService.js";
+import { getNutrientRequirements, getAgeValue, getAgeLabel } from "../services/nutrientRequirementService.js";
+import { renderCalculationInfo } from "../components/calculationInfo.js";
+import { renderCalculationTable } from "../components/calculationTable.js";
+import { nutrientFields, validWeight } from "../fn/nutrientCalculation.js";
+import { escapeHtml as esc } from "../fn/format.js";
 
-import {
-  getRequirementAgeOptions,
-  getAgeLabel,
-  getRequirementByAgeGender
-} from "../services/nutrientRequirementService.js";
-
+// Хэл солих болон хуудас хооронд шилжихэд сонголтоо хадгална.
+const selected = new Map();
+let age = "", gender = "male";
 export async function renderCalculationPage() {
   const app = document.getElementById("app");
   if (!app) return;
-
-  const en = getCurrentLanguage() === "en";
-
-  app.innerHTML = `
-    <section class="section">
-      <div class="container">
-
-        <h1 class="title overview-title">
-          ${en ? "Food Calculator" : "Хүнсний тооцоолуур"}
-        </h1>
-
-        <p class="mb-5">
-          ${en
-            ? "Calculate food nutrients and compare daily requirements."
-            : "Хүнсний шим тэжээлийг тооцоолж, хоногийн хэрэгцээтэй харьцуулна."}
-        </p>
-
-        <div class="columns">
-
-          <div class="column is-6">
-            <label class="label" for="foodSelect">
-              ${en ? "Select food" : "Хүнс сонгох"}
-            </label>
-
-            <div class="select is-fullwidth">
-              <select id="foodSelect"></select>
-            </div>
-          </div>
-
-          <div class="column is-6">
-            <label class="label" for="foodWeight">
-              ${en ? "Weight (g)" : "Хэмжээ (грамм)"}
-            </label>
-
-            <input
-              class="input"
-              id="foodWeight"
-              type="number"
-              min="1"
-              value="100"
-            />
-          </div>
-
-        </div>
-
-        <div class="columns">
-
-          <div class="column is-5">
-            <label class="label" for="ageSelect">
-              ${en ? "Age group" : "Насны ангилал"}
-            </label>
-
-            <div class="select is-fullwidth">
-              <select id="ageSelect"></select>
-            </div>
-          </div>
-
-          <div class="column is-5">
-            <label class="label" for="genderSelect">
-              ${en ? "Gender" : "Хүйс"}
-            </label>
-
-            <div class="select is-fullwidth">
-              <select id="genderSelect">
-
-                <option value="male">
-                  ${en ? "Male" : "Эрэгтэй"}
-                </option>
-
-                <option value="female">
-                  ${en ? "Female" : "Эмэгтэй"}
-                </option>
-
-              </select>
-            </div>
-          </div>
-
-          <div class="column is-2">
-            <label class="label">&nbsp;</label>
-
-            <button
-              type="button"
-              id="calculateBtn"
-              class="button is-success is-fullwidth"
-              disabled
-            >
-              ${en ? "Calculate" : "Тооцоолох"}
-            </button>
-          </div>
-
-        </div>
-
-        <div id="calculationResult" class="mt-5"></div>
-
-      </div>
-    </section>
-  `;
-
-  const foodSelect = document.getElementById("foodSelect");
-  const ageSelect = document.getElementById("ageSelect");
-  const genderSelect = document.getElementById("genderSelect");
-  const weightInput = document.getElementById("foodWeight");
-  const result = document.getElementById("calculationResult");
-  const button = document.getElementById("calculateBtn");
-
+  const en = getCurrentLanguage() === "en", l = (mn, english) => en ? english : mn;
+  app.innerHTML = `<section class="section"><div class="container">
+    <h1 class="title overview-title">${l("Хүнсний тооцоолуур","Food calculator")}</h1>
+    <div class="calc-layout">
+      <aside class="calc-sidebar"><h2 class="title is-5">${l("Хүнсний бүлгүүд","Food groups")}</h2>
+        <input id="calcFilter" class="input mb-3" placeholder="${l("Хүнсний нэрээр хайх","Search foods")}" aria-label="${l("Хүнс хайх","Search foods")}">
+        <div id="calcGroups"></div>
+      </aside>
+      <div class="calc-main">${renderCalculationInfo(en)}
+        <div class="columns is-mobile"><div class="column">
+          <label for="ageSelect" class="label">${l("Насны бүлэг","Age group")}</label><div class="select is-fullwidth"><select id="ageSelect"></select></div></div>
+          <div class="column"><label for="genderSelect" class="label">${l("Хүйс","Gender")}</label>
+          <div class="select is-fullwidth"><select id="genderSelect"><option value="male">${l("Эрэгтэй","Male")}</option><option value="female">${l("Эмэгтэй","Female")}</option></select></div></div></div>
+        <div class="buttons"><button id="calculateBtn" class="button is-success">${l("Тооцоолох","Calculate")}</button><button id="clearFoods" class="button is-light">${l("Цэвэрлэх","Clear")}</button></div>
+        <p id="calcError" class="has-text-danger" role="alert"></p>
+        <div id="calculationResult" aria-live="polite"></div>
+      </div></div></div></section>`;
+  const root = app.firstElementChild;
+  const $ = (q) => root.querySelector(q);
   try {
-
-    // Хүнсний мэдээлэл болон насны ангилал унших
-    const foods = await getNutritions();
-    const ages = await getRequirementAgeOptions();
-
-    // Хүнсний сонголтын жагсаалт
-    foods.forEach((food, index) => {
-      const option = document.createElement("option");
-
-      option.value = index;
-      option.textContent = en
-        ? (food.nameEn || food.name)
-        : food.name;
-
-      foodSelect.appendChild(option);
-    });
-
-    // Насны сонголтын жагсаалт
-    ages.forEach(age => {
-      const option = document.createElement("option");
-
-      option.value = age.value;
-      option.textContent = getAgeLabel(age.label);
-
-      ageSelect.appendChild(option);
-    });
-
-    button.disabled = foods.length === 0 || ages.length === 0;
-
-    // Тооцоолох товч
-    button.addEventListener("click", async () => {
-
-      const food = foods[Number(foodSelect.value)];
-      const weight = Number(weightInput.value);
-      const age = ageSelect.value;
-      const gender = genderSelect.value;
-
-      // Оролтын утгыг шалгах
-      if (!food || !Number.isFinite(weight) || weight <= 0) {
-
-        result.textContent = en
-          ? "Enter a valid weight."
-          : "Зөв хэмжээ оруулна уу.";
-
-        return;
-      }
-
-      try {
-
-        // Нас, хүйсээр хоногийн хэрэгцээ авах
-        const requirement =
-          await getRequirementByAgeGender(age, gender);
-
-        // JSON файлын proximates өгөгдлийг авах
-        const daily = requirement?.proximates || {};
-
-        // Хүнсний шим тэжээл тооцоолох
-        function calculate(value) {
-
-          if (
-            value == null ||
-            value === "" ||
-            !Number.isFinite(Number(value))
-          ) {
-            return null;
-          }
-
-          return Number(value) * weight / 100;
-        }
-
-        // Хоногийн хэрэгцээний хувь тооцоолох
-        function percentage(value, dailyValue) {
-
-          if (
-            value == null ||
-            dailyValue == null ||
-            !Number.isFinite(Number(dailyValue)) ||
-            Number(dailyValue) <= 0
-          ) {
-            return "—";
-          }
-
-          return (
-            value / Number(dailyValue) * 100
-          ).toFixed(1) + "%";
-        }
-
-        // Хүснэгтийн өгөгдөл
-        const rows = [
-          {
-            name: en ? "Energy" : "Илчлэг",
-            amount: calculate(food.energy),
-            daily: daily["Energy (kcal)"],
-            unit: "kcal"
-          },
-          {
-            name: en ? "Protein" : "Уураг",
-            amount: calculate(food.protein),
-            daily: daily["Protein (g)"],
-            unit: "g"
-          },
-          {
-            name: en ? "Fat" : "Өөх тос",
-            amount: calculate(food.fat),
-            daily: daily["Fat (g)"],
-            unit: "g"
-          },
-          {
-            name: en ? "Carbohydrate" : "Нүүрс ус",
-            amount: calculate(food.carbohydrate),
-            daily: daily["Carbohydrate (g)"],
-            unit: "g"
-          }
-        ];
-
-        // Тоон утгыг форматлах
-        function formatValue(value, unit) {
-
-          return value != null &&
-            value !== "" &&
-            Number.isFinite(Number(value))
-            ? Number(value).toFixed(2) + " " + unit
-            : "—";
-        }
-
-        // Үр дүн харуулах
-        result.innerHTML = `
-
-          <h2 class="title is-4">
-            ${en
-              ? "Calculation results"
-              : "Тооцооллын үр дүн"}
-          </h2>
-
-          ${!requirement?.proximates ? `
-            <div class="notification is-warning is-light">
-              ${en
-                ? "Daily requirement data not found."
-                : "Хоногийн хэрэгцээний мэдээлэл олдсонгүй."}
-            </div>
-          ` : ""}
-
-          <div class="table-container">
-
-            <table class="table is-bordered is-striped is-fullwidth">
-
-              <thead>
-                <tr>
-                  <th>
-                    ${en ? "Nutrient" : "Шим тэжээл"}
-                  </th>
-
-                  <th>
-                    ${en ? "Amount" : "Хэмжээ"}
-                  </th>
-
-                  <th>
-                    ${en
-                      ? "Daily requirement"
-                      : "Хоногийн хэрэгцээ"}
-                  </th>
-
-                  <th>
-                    ${en ? "Percentage" : "Хангалтын хувь"}
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody>
-
-                ${rows.map(row => `
-                  <tr>
-
-                    <td>${row.name}</td>
-
-                    <td>
-                      ${formatValue(row.amount, row.unit)}
-                    </td>
-
-                    <td>
-                      ${formatValue(row.daily, row.unit)}
-                    </td>
-
-                    <td>
-                      ${percentage(row.amount, row.daily)}
-                    </td>
-
-                  </tr>
-                `).join("")}
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-          <p class="is-size-7 has-text-grey">
-            ${en
-              ? "Results are based on the reference dataset."
-              : "Үр дүнг мэдээллийн сангийн жишиг өгөгдөлд үндэслэн тооцоолсон."}
-          </p>
-        `;
-
-      } catch (error) {
-
-        console.error(error);
-
-        result.textContent = en
-          ? "Calculation failed."
-          : "Тооцоолол хийхэд алдаа гарлаа.";
-      }
-
-    });
-
-  } catch (error) {
-
-    console.error(error);
-
-    result.textContent = en
-      ? "Failed to load data."
-      : "Мэдээлэл ачаалахад алдаа гарлаа.";
-  }
+    const [foods, reference] = await Promise.all([getNutritions(), getNutrientRequirements()]);
+    if (!root.isConnected) return;
+    const byId = new Map(foods.map(f => [String(f.id), f]));
+    try {
+      const ids = JSON.parse(sessionStorage.getItem("provinceCalculationIds") || "[]");
+      if (Array.isArray(ids)) ids.forEach(id => { if (byId.has(String(id))) selected.set(String(id), 100); });
+      sessionStorage.removeItem("provinceCalculationIds");
+    } catch {}
+    const ageOptions = new Map(reference.map(r => [getAgeValue(r.age), getAgeLabel(r.age)]));
+    $("#ageSelect").innerHTML = [...ageOptions].map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join("");
+    if (!ageOptions.has(age)) age = [...ageOptions.keys()].find(x => x === "30-59 years") || [...ageOptions.keys()][0] || "";
+    $("#ageSelect").value = age; $("#genderSelect").value = gender;
+    const result = $("#calculationResult"), error = $("#calcError");
+    function groups() {
+      const query = $("#calcFilter").value.trim().toLowerCase();
+      const grouped = new Map();
+      foods.filter(f => [f.name,f.nameEn,f.group,f.groupEn].some(v => String(v || "").toLowerCase().includes(query))).forEach(f => {
+        const group = en ? f.groupEn || f.group : f.group;
+        if (!grouped.has(group)) grouped.set(group, []);
+        grouped.get(group).push(f);
+      });
+      $("#calcGroups").innerHTML = [...grouped].map(([group,list]) => `<details open><summary>${esc(group)}</summary>
+        ${list.map(f => `<label class="calc-food-option"><input type="checkbox" value="${esc(String(f.id))}" ${selected.has(String(f.id)) ? "checked":""}> ${esc(en ? f.nameEn || f.name : f.name)}</label>`).join("")}</details>`).join("");
+    }
+    function render() {
+      error.textContent = "";
+      const items = [...selected].filter(([id]) => byId.has(id)).map(([id,weight]) => ({food:byId.get(id),weight}));
+      if (!items.length) { result.innerHTML = `<p class="notification is-light">${l("Жагсаалтаас хүнс сонгоно уу.","Choose foods from the sidebar.")}</p>`; return; }
+      if (items.some(i => !validWeight(i.weight))) { error.textContent = l("Жин эерэг тоо байх ёстой.","Enter a positive weight."); return; }
+      const requirement = reference.find(r => getAgeValue(r.age)===age && r.gender===gender);
+      result.innerHTML = renderCalculationTable({items,fields:nutrientFields.filter(f=>f.section==="proximates"),requirement,en,title:l("Илчлэг ба үндсэн шим бодис","Energy and macronutrients"),editable:true})+
+        renderCalculationTable({items,fields:nutrientFields.filter(f=>f.section!=="proximates"),requirement,en,title:l("Амин дэм ба эрдэс бодис","Vitamins and minerals"),editable:false})+
+        `<p class="help">${l("Одоогийн JSON-д амин дэм, эрдэс бодисын баталгаатай утга байхгүй тул — гэж харуулна.", "The current JSON lacks verified vitamin and mineral values, displayed as —.")}</p>`;
+    }
+    $("#calcFilter").oninput = groups;
+    $("#calcGroups").onchange = e => { if (!e.target.matches("input[type=checkbox]")) return; if (e.target.checked) selected.set(e.target.value,100); else selected.delete(e.target.value); render(); };
+    result.addEventListener("change", e => { if (!e.target.matches(".calc-weight")) return; if (!validWeight(e.target.value)) { e.target.classList.add("is-danger"); error.textContent=l("Жин эерэг тоо байх ёстой.","Enter a positive weight."); return; } selected.set(e.target.dataset.id,Number(e.target.value)); render(); });
+    result.addEventListener("click", e => { const b=e.target.closest(".remove-food"); if(b){selected.delete(b.dataset.id);groups();render();} });
+    $("#ageSelect").onchange = e => {age=e.target.value;render();}; $("#genderSelect").onchange = e => {gender=e.target.value;render();};
+    $("#calculateBtn").onclick = () => {
+      const inputs=[...result.querySelectorAll(".calc-weight")];
+      if(inputs.some(i=>!validWeight(i.value))) {error.textContent=l("Жин эерэг тоо байх ёстой.","Enter a positive weight.");return;}
+      inputs.forEach(i=>selected.set(i.dataset.id,Number(i.value)));render();
+    };
+    $("#clearFoods").onclick = () => {selected.clear();groups();render();};
+    groups(); render();
+  } catch (e) { console.error(e); if(root.isConnected) $("#calcError").textContent=l("Өгөгдөл ачаалсангүй.","Could not load data."); }
 }

@@ -47,6 +47,7 @@ export async function renderSearchPage() {
     "Loading food information..."
   );
 
+  const loadingNode = app.firstChild;
   try {
     // 1. Хүнсний мэдээлэл авах
     const foods = await getNutritions();
@@ -59,6 +60,8 @@ export async function renderSearchPage() {
     } catch (error) {
       console.warn("Image loading error:", error);
     }
+
+    if (app.firstChild !== loadingNode) return;
 
     // 3. Хүнсний бүлгүүд
     const foodGroups = [
@@ -97,6 +100,19 @@ export async function renderSearchPage() {
     const details = document.getElementById("foodDetails");
 
     let selectedFood = null;
+    let provinceIds = null;
+    try {
+      const ids = JSON.parse(sessionStorage.getItem("provinceSearchIds") || "null");
+      if (Array.isArray(ids)) provinceIds = new Set(ids.map(String));
+    } catch {}
+    if (provinceIds) {
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "button is-light mb-3";
+      reset.textContent = text("Аймгийн сонголтыг арилгах", "Clear province selection");
+      results.before(reset);
+      reset.onclick = () => { provinceIds = null; sessionStorage.removeItem("provinceSearchIds"); reset.remove(); displayFoods(searchInput?.value ?? ""); };
+    }
 
     // 7. Sidebar цэс нээх, хаах
     document.querySelectorAll(".app-toggle-sublist")
@@ -293,7 +309,7 @@ export async function renderSearchPage() {
       ).map(input => input.value);
 
       const filtered = filterFoods(
-        foods,
+        provinceIds ? foods.filter(food => provinceIds.has(String(food.id))) : foods,
         searchText,
         selectedGroups
       );
@@ -394,6 +410,7 @@ export async function renderSearchPage() {
   } catch (error) {
     console.error(error);
 
+    if (app.firstChild !== loadingNode) return;
     app.textContent = text(
       "Хүнсний мэдээлэл уншихад алдаа гарлаа.",
       "Failed to load food information."

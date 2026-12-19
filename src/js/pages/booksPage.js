@@ -15,7 +15,20 @@ export async function renderBooksPage() {
 
   const en = getCurrentLanguage() === "en";
 
-  const books = await getBooks();
+  const app = document.getElementById("app");
+  if (!app) return;
+  const loading = document.createElement("p");
+  loading.className = "section";
+  loading.textContent = en ? "Loading books..." : "Ном ачаалж байна...";
+  app.replaceChildren(loading);
+  let books;
+  try {
+    books = await getBooks();
+  } catch (error) {
+    if (loading.isConnected) loading.textContent = en ? "Books could not be loaded." : "Ном ачаалж чадсангүй.";
+    return;
+  }
+  if (!loading.isConnected) return;
 
   const content = `
     <p class="mb-5">

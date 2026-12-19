@@ -195,3 +195,4 @@ $secondaryColorDark: color.scale($secondaryColor, $lightness: -15%);
     margin-top: 20px;
   }
 }
+@import "./components/labExtensions";

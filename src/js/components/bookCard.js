@@ -26,6 +26,7 @@ export function renderBookCard(book, en) {
           type="button"
           class="button is-success is-fullwidth read-book"
           data-pdf="${book.pdf}"
+          data-title="${en ? book.titleEn : book.title}"
         >
           ${en ? "Read PDF" : "PDF унших"}
         </button>

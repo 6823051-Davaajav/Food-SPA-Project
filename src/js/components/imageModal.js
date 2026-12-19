@@ -1,3 +1,4 @@
+let imageModalEvents;
 
 export function renderImageModal() {
   return `
@@ -22,6 +23,9 @@ export function renderImageModal() {
 }
 
 export function initImageModal() {
+  imageModalEvents?.abort();
+  imageModalEvents = new AbortController();
+  const { signal } = imageModalEvents;
   const modal = document.getElementById("imageModal");
   const modalImage = document.getElementById("modalImage");
 
@@ -33,6 +37,7 @@ export function initImageModal() {
   }
 
   document.addEventListener("click", (event) => {
+    if (!modal.isConnected) return;
     const image = event.target.closest(".food-image");
 
     if (image) {
@@ -46,11 +51,11 @@ export function initImageModal() {
     ) {
       closeModal();
     }
-  });
+  }, { signal });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+    if (modal.isConnected && event.key === "Escape") {
       closeModal();
     }
-  });
+  }, { signal });
 }
